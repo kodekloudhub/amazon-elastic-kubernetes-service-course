@@ -20,11 +20,14 @@ spec:
         app.kubernetes.io/name: app-2048
     spec:
       containers:
-      - image: public.ecr.aws/l6m2t8p7/docker-2048:latest
+      # Built from https://github.com/fireflycons/2048. The image from the AWS example
+      # no longer exists, and the copies remaining on Docker Hub cannot be trusted.
+      # Runs as non-root, so it listens on 8080.
+      - image: fireflycons/2048-game:1.0.0
         imagePullPolicy: Always
         name: app-2048
         ports:
-        - containerPort: 80
+        - containerPort: 8080
 ---
 apiVersion: v1
 kind: Service
@@ -34,7 +37,7 @@ metadata:
 spec:
   ports:
     - port: 80
-      targetPort: 80
+      targetPort: 8080
       protocol: TCP
   type: NodePort
   selector:
