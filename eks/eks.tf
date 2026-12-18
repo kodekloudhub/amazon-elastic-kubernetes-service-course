@@ -24,6 +24,7 @@ module "create_eksClusterRole" {
 
 resource "aws_eks_cluster" "demo_eks" {
   name     = var.cluster_name
+  version  = var.kubernetes_version
   role_arn = var.use_predefined_role ? module.use_eksClusterRole[0].eksClusterRole_arn : module.create_eksClusterRole[0].eksClusterRole_arn
 
   vpc_config {

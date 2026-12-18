@@ -207,34 +207,32 @@ resource "aws_launch_template" "node_launch_template" {
     }
   }
 
-  user_data = base64encode(<<EOF
-    #!/bin/bash
-    set -o xtrace
-    /etc/eks/bootstrap.sh ${var.cluster_name}
-    /opt/aws/bin/cfn-signal --exit-code $? \
-                --stack  ${var.cluster_name}-stack \
-                --resource NodeGroup  \
-                --region us-east-1
+  # Amazon Linux 2023 nodes join the cluster with nodeadm, configured by a NodeConfig
+  # https://docs.aws.amazon.com/eks/latest/userguide/al2023.html
+  user_data = base64encode(<<-EOF
+    MIME-Version: 1.0
+    Content-Type: multipart/mixed; boundary="//"
+
+    --//
+    Content-Type: application/node.eks.aws
+
+    ---
+    apiVersion: node.eks.aws/v1alpha1
+    kind: NodeConfig
+    spec:
+      cluster:
+        name: ${aws_eks_cluster.demo_eks.name}
+        apiServerEndpoint: ${aws_eks_cluster.demo_eks.endpoint}
+        certificateAuthority: ${aws_eks_cluster.demo_eks.certificate_authority[0].data}
+        cidr: ${aws_eks_cluster.demo_eks.kubernetes_network_config[0].service_ipv4_cidr}
+
+    --//--
     EOF
   )
 }
 
-
-# Wait for LT to settle, or CloudFormation may fail
-resource "time_sleep" "wait_30_seconds" {
-  depends_on = [
-    aws_launch_template.node_launch_template
-  ]
-
-  create_duration = "30s"
-}
-
 resource "aws_autoscaling_group" "nodes" {
   name = "node-asg"
-
-  depends_on = [
-    time_sleep.wait_30_seconds
-  ]
 
   vpc_zone_identifier = [
     data.aws_subnets.public.ids[0],
