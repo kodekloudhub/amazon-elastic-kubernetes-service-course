@@ -7,7 +7,7 @@ echo "Tagging subnets for Kubernetes ELB integration..."
 VPC_ID=$(aws ec2 describe-vpcs \
   --filters Name=is-default,Values=true \
   --query 'Vpcs[0].VpcId' \
-  --output text)
+  --output text | tr -d '\r')
 
 if [[ "$VPC_ID" == "None" || -z "$VPC_ID" ]]; then
   echo "No default VPC found."
@@ -20,6 +20,7 @@ aws ec2 describe-subnets \
   --filters Name=vpc-id,Values="$VPC_ID" \
   --query 'Subnets[].SubnetId' \
   --output text |
+tr -d '\r' |
 tr '\t' '\n' |
 while read -r subnet; do
   echo "Tagging subnet $subnet..."

@@ -878,6 +878,10 @@ spec:
       - args:
         - --cluster-name=demo-eks
         - --ingress-class=alb
+        # WAF and Shield APIs are denied by the KodeKloud playground SCP
+        - --enable-waf=false
+        - --enable-wafv2=false
+        - --enable-shield=false
         image: public.ecr.aws/eks/aws-load-balancer-controller:v2.7.2
         livenessProbe:
           failureThreshold: 2
