@@ -11,6 +11,14 @@ variable "cluster_name" {
   default     = "demo-eks"
 }
 
+# Kubernetes version for the control plane and the node AMI.
+# Must be a version EKS offers and for which an Amazon Linux 2023 EKS AMI is published.
+variable "kubernetes_version" {
+  type        = string
+  description = "Kubernetes version of the cluster and nodes"
+  default     = "1.37"
+}
+
 # KK Playground. Cluster role must be called 'eksClusterRole'
 variable "cluster_role_name" {
   type        = string
@@ -37,9 +45,9 @@ variable "node_role_name" {
 
 # KK Playground. Policy role must be called 'eksPolicy'
 variable "additional_policy_name" {
-    type = string
-    description = "Name of IAM::Policy created for additional permissions"
-    default = "eksPolicy"
+  type        = string
+  description = "Name of IAM::Policy created for additional permissions"
+  default     = "eksPolicy"
 }
 
 variable "node_group_desired_capacity" {

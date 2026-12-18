@@ -67,7 +67,7 @@ If you came here from the [Amazon EKS course](https://learn.kodekloud.com/user/c
     ```
     Outputs:
 
-    NodeAutoScalingGroup = "demo-eks-stack-NodeGroup-UUJRINMIFPLO"
+    NodeAutoScalingGroup = "node-asg"
     NodeInstanceRole = "arn:aws:iam::058264119838:role/eksWorkerNodeRole"
     NodeSecurityGroup = "sg-003010e8d8f9f32bd"
     ```
