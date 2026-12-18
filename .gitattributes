@@ -1,0 +1,8 @@
+# Normalize text files to LF in the repository; checkout follows the platform default
+* text=auto
+
+# Shell scripts must always have LF line endings, or bash fails on Windows checkouts
+*.sh text eol=lf
+
+# Binary files
+*.png binary
